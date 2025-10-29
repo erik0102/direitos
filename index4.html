@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Direitos do Trabalho — Guia Responsivo</title>
+  <meta name="description" content="Site educativo sobre direitos do trabalho — com navegação acessível e animações de imagens." />
+  <style>
+    :root{
+      --bg:#f6fbff;
+      --card:#ffffff;
+      --primary:#0b62d1; /* azul sério */
+      --accent:#ff8a00;  /* laranja para destaque */
+      --muted:#6b7280;
+      --max-width:1100px;
+      --radius:14px;
+      --flow:1.25rem;
+      color-scheme: light;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#eaf2ff 60%);color:#07203a}
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:2rem}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.5rem 1rem;background:transparent}
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--primary),#2aa7ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+    h1{font-size:1.1rem;margin:0}
+    nav{display:flex;gap:0.5rem;align-items:center}
+    nav a{padding:.5rem .75rem;border-radius:8px;text-decoration:none;color:var(--primary);font-weight:600}
+    nav a:focus{outline:3px solid rgba(11,98,209,.15);outline-offset:3px}
+
+    /* mobile menu */
+    .menu-toggle{display:none;background:none;border:2px solid transparent;padding:.4rem;border-radius:8px}
+    .menu-toggle:focus{outline:3px solid rgba(11,98,209,.12)}
+
+    main{padding:1rem}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:1.25rem;align-items:center;margin-bottom:1.5rem}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 20px rgba(11,98,209,.06);padding:1.25rem}
+    .lead{font-size:1.05rem;color:#05263e}
+    .muted{color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .menu-toggle{display:inline-flex}
+      nav{position:fixed;right:1rem;top:68px;background:rgba(255,255,255,0.95);padding:.5rem;border-radius:10px;flex-direction:column;display:none;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+      nav.show{display:flex}
+    }
+
+    /* sections */
+    section{margin:1rem 0;padding:1.25rem;border-radius:12px}
+    .section-title{display:flex;align-items:center;gap:.75rem}
+    .section-title h2{margin:0}
+
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    @media (max-width:800px){.grid{grid-template-columns:1fr}}
+
+    /* image cards with appear/disappear */
+    .img-wrap{position:relative;overflow:hidden;border-radius:10px;height:220px;background:#eef6ff}
+    .img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transform:translateY(10px);opacity:0;transition:opacity .9s ease,transform .9s ease}
+    .img-wrap.visible img{opacity:1;transform:none}
+
+    .fade-in{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
+    .fade-in.visible{opacity:1;transform:none}
+
+    /* timeline / cards */
+    .timeline{display:flex;flex-direction:column;gap:.75rem}
+    .tl-item{background:linear-gradient(180deg,#fff,#fbfbfd);padding:.9rem;border-radius:10px;border-left:4px solid var(--primary)}
+
+    footer{padding:1rem;margin-top:2rem;text-align:center;color:var(--muted)}
+
+    /* small utilities */
+    .btn{background:var(--primary);color:white;padding:.5rem .8rem;border-radius:10px;text-decoration:none;display:inline-block}
+    .pill{background:rgba(255,138,0,.12);color:var(--accent);padding:.25rem .5rem;border-radius:999px;font-weight:700}
+
+    /* accessible focus styles */
+    a:focus,button:focus{outline:3px solid rgba(11,98,209,.12);outline-offset:3px}
+
+    /* Page-ish transitions for section routing */
+    .page{display:none;opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+    .page.active{display:block;opacity:1;transform:none}
+
+    /* small table */
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:.55rem;border-bottom:1px solid #eef2f8;text-align:left}
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main" style="position:absolute;left:-9999px;top:auto">Pular para conteúdo</a>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>DT</div>
+        <div>
+          <h1>Direitos do Trabalho</h1>
+          <div class="muted"></div>
+        </div>
+      </div>
+
+      <div>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" id="menuToggle">☰</button>
+        <nav id="main-nav" role="navigation" aria-label="Menu principal">
+          <a href="#home" data-route>Início</a>
+          <a href="#contrato" data-route>Contrato de Trabalho</a>
+          <a href="#jornada" data-route>Jornada e Remuneração</a>
+          <a href="#direitos" data-route>Direitos & Benefícios</a>
+          <a href="#como" data-route>Como Proceder</a>
+          <a href="#contato" data-route>Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- PÁGINA: HOME -->
+      <section id="home" class="page active card" tabindex="0" aria-labelledby="home-title">
+        <div class="hero">
+          <div>
+            <h2 id="home-title">Entenda seus direitos do trabalho</h2>
+            <p class="lead">Este site reúne, de forma clara e acessível, os principais direitos trabalhistas no Brasil: contrato de trabalho, jornada, remuneração, férias, afastamentos, FGTS, entre outros. Use o menu para navegar entre as páginas.</p>
+            <p class="muted">A navegação foi pensada para dispositivos móveis, com alto contraste e texto legível.</p>
+
+            <div style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap">
+              <a class="btn" href="#contrato" data-route>Começar</a>
+              <a class="pill" href="#direitos" data-route>Principais direitos</a>
+            </div>
+          </div>
+
+          <div class="card" style="padding:0;overflow:hidden">
+            <div id="slideshow" style="height:100%;position:relative">
+              <!-- images that appear/disappear as slides -->
+              <img src="https://images.unsplash.com/photo-1542223616-6bd4f2cf0f6e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1" alt="Trabalhadores em reunião" style="width:100%;height:100%;object-fit:cover;display:block;opacity:0;position:absolute;inset:0;transition:opacity .9s ease;">
+              <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2" alt="Assinatura de contrato" style="width:100%;height:100%;object-fit:cover;display:block;opacity:0;position:absolute;inset:0;transition:opacity .9s ease;">
+              <img src="https://images.unsplash.com/photo-1521737604893-5b6a668a7b17?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3" alt="Trabalhador em escritório" style="width:100%;height:100%;object-fit:cover;display:block;opacity:0;position:absolute;inset:0;transition:opacity .9s ease;">
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem" class="grid">
+          <div class="card">
+            <h3>O que é contrato de trabalho?</h3>
+            <p class="muted">Contrato é o acordo entre empregado e empregador que define funções, jornada, salário e demais condições. Pode ser escrito ou verbal, mas recomenda-se sempre formalizar por escrito.</p>
+            <div class="img-wrap" data-io>
+              <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4" alt="Documento de contrato sendo assinado">
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Princípios básicos</h3>
+            <ul>
+              <li>Proteção ao trabalhador</li>
+              <li>Irredutibilidade do salário</li>
+              <li>Direito ao descanso e férias</li>
+              <li>Remuneração justa</li>
+            </ul>
+            <div class="img-wrap" data-io>
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5" alt="Mãos apertando-se sobre mesa">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PÁGINA: CONTRATO -->
+      <section id="contrato" class="page card" tabindex="0" aria-labelledby="contrato-title">
+        <div class="section-title"><h2 id="contrato-title">Contrato de Trabalho</h2><div class="muted">Tipos, conteúdo mínimo e cláusulas importantes</div></div>
+
+        <div class="grid" style="margin-top:1rem">
+          <div>
+            <div class="timeline">
+              <div class="tl-item">
+                <strong>Tipos de contrato</strong>
+                <p class="muted">Contrato por prazo indeterminado, determinado, temporário, de experiência, intermitente e de trabalho remoto/híbrido.</p>
+              </div>
+
+              <div class="tl-item">
+                <strong>Cláusulas essenciais</strong>
+                <p class="muted">Função, remuneração, jornada, local de trabalho, início das atividades e período experimental (se houver).</p>
+              </div>
+
+              <div class="tl-item">
+                <strong>Rescisão</strong>
+                <p class="muted">Aviso prévio, verbas rescisórias, homologação e prazos para pagamento.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card fade-in" data-io>
+              <h3>Modelo básico de cláusula</h3>
+              <p class="muted">Este contrato tem por objeto a prestação de serviços na função de <em>[cargo]</em>, com jornada de <em>[x]</em> horas, remuneração mensal de R$ <em>[valor]</em>, com início em <em>[data]</em>.</p>
+            </div>
+
+            <div class="img-wrap" data-io style="margin-top:1rem">
+              <img src="formulario-de-preenchimento-homem-irreconhecivel.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PÁGINA: JORNADA -->
+      <section id="jornada" class="page card" tabindex="0" aria-labelledby="jornada-title">
+        <div class="section-title"><h2 id="jornada-title">Jornada e Remuneração</h2><div class="muted">Horas, horas extras, adicional noturno e descanso</div></div>
+
+        <div class="grid" style="margin-top:1rem">
+          <div>
+            <h3>Jornada de trabalho</h3>
+            <p class="muted">Jornada padrão de 44 horas semanais (ou conforme acordo/lei específica). Controle de ponto é importante para comprovar horas trabalhadas.</p>
+            <div class="img-wrap" data-io>
+              <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7" alt="Relógio de ponto"/>
+            </div>
+          </div>
+
+          <div>
+            <h3>Horas extras e adicionais</h3>
+            <p class="muted">Horas extras pagas com acréscimo; adicional noturno quando aplicável; reposição e banco de horas quando acordado.</p>
+            <table>
+              <thead><tr><th>Item</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td>Horas extras</td><td>Acréscimo mínimo conforme legislação ou acordo</td></tr>
+                <tr><td>Adicional noturno</td><td>Aplicável em trabalho noturno</td></tr>
+                <tr><td>Banco de horas</td><td>Regras devem estar em acordo coletivo ou contrato</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PÁGINA: DIREITOS -->
+      <section id="direitos" class="page card" tabindex="0" aria-labelledby="direitos-title">
+        <div class="section-title"><h2 id="direitos-title">Direitos & Benefícios</h2><div class="muted">Férias, 13º, FGTS, licença e afastamentos</div></div>
+
+        <div class="grid" style="margin-top:1rem">
+          <div>
+            <h3>Benefícios obrigatórios</h3>
+            <ul>
+              <li>FGTS</li>
+              <li>13º salário</li>
+              <li>Férias remuneradas</li>
+              <li>Contribuições previdenciárias</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Afastamentos e licenças</h3>
+            <p class="muted">Licença-maternidade, licença-paternidade, afastamento por doença (INSS), acidente de trabalho e estabilidade em alguns casos específicos.</p>
+            <div class="img-wrap" data-io>
+              <img src="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8" alt="Pais com bebê"/>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem" class="card">
+          <h3>Dicas rápidas</h3>
+          <ol>
+            <li>Mantenha contratos e comprovantes arquivados.</li>
+            <li>Registre ponto e horas extras sempre que possível.</li>
+            <li>Procure sindicato ou Ministério do Trabalho para orientações.</li>
+            <li>Consulte um advogado trabalhista em caso de dúvidas ou litígio.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PÁGINA: COMO PROCEDER -->
+      <section id="como" class="page card" tabindex="0" aria-labelledby="como-title">
+        <div class="section-title"><h2 id="como-title">Como Proceder</h2><div class="muted">Passo a passo em caso de problema trabalhista</div></div>
+
+        <div class="grid" style="margin-top:1rem">
+          <div>
+            <h3>Passo a passo</h3>
+            <ol>
+              <li>Converse com o empregador – tente resolver administrativamente.</li>
+              <li>Reúna documentos: contrato, contracheques, mensagens, comprovantes.</li>
+              <li>Procure o sindicato ou o Ministério do Trabalho.</li>
+              <li>Se necessário, procure um advogado trabalhista e considere ação judicial.</li>
+            </ol>
+          </div>
+
+          <div>
+            <h3>Links úteis (exemplos)</h3>
+            <ul class="muted">
+              <li>Ministério do Trabalho</li>
+              <li>Sindicatos locais</li>
+              <li>Sites de orientação jurídica gratuita</li>
+            </ul>
+            <div class="img-wrap" data-io style="margin-top:1rem">
+              <img src="mulher-jovem-bonita-sonhadora-usando-o-mapa-de-papel-no-cafe.jpg" alt="Pessoa buscando orientação"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PÁGINA: CONTATO -->
+      <section id="contato" class="page card" tabindex="0" aria-labelledby="contato-title">
+        <div class="section-title"><h2 id="contato-title">Contato</h2><div class="muted">Entre em contato para dúvidas e sugestões</div></div>
+
+        <form style="margin-top:1rem;display:grid;gap:.7rem;max-width:600px">
+          <label>Nome <input type="text" name="nome" placeholder="Seu nome" style="width:100%;padding:.6rem;border-radius:8px;border:1px solid #e6eefb"/></label>
+          <label>E-mail <input type="email" name="email" placeholder="seu@exemplo.com" style="width:100%;padding:.6rem;border-radius:8px;border:1px solid #e6eefb"/></label>
+          <label>Mensagem <textarea name="mensagem" rows="5" placeholder="Como podemos ajudar?" style="width:100%;padding:.6rem;border-radius:8px;border:1px solid #e6eefb"></textarea></label>
+          <div style="display:flex;gap:.5rem">
+            <button type="submit" class="btn">Enviar</button>
+            <button type="reset" style="padding:.45rem .75rem;border-radius:8px;background:transparent;border:1px solid #e6eefb">Limpar</button>
+          </div>
+        </form>
+      </section>
+
+      <footer>
+        <small>Este site é apenas informativo e não substitui orientação jurídica profissional.</small>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Simple hash-based routing to show/hide sections (pages)
+    const routes = document.querySelectorAll('[data-route]');
+    const pages = document.querySelectorAll('.page');
+    function showRoute(hash){
+      const id = hash?.replace('#','') || 'home';
+      pages.forEach(p=>p.classList.toggle('active', p.id===id));
+      // set focus to main section for accessibility
+      const active = document.getElementById(id);
+      if(active) active.focus();
+    }
+    // initial route
+    showRoute(location.hash);
+    // listen clicks
+    document.querySelectorAll('[data-route]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const href = a.getAttribute('href');
+        history.pushState(null,'',href);
+        showRoute(href);
+      });
+    });
+    window.addEventListener('popstate', ()=>showRoute(location.hash));
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('main-nav');
+    menuToggle.addEventListener('click', ()=>{
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('show');
+    });
+
+    // Slideshow (images appear/disappear as site advances)
+    (function(){
+      const sl = document.getElementById('slideshow');
+      if(!sl) return;
+      const imgs = Array.from(sl.querySelectorAll('img'));
+      let idx = 0;
+      function show(i){
+        imgs.forEach((img,j)=>{img.style.opacity = j===i? '1':'0'});
+      }
+      show(0);
+      setInterval(()=>{ idx = (idx+1)%imgs.length; show(idx); }, 5000);
+    })();
+
+    // Intersection Observer for fade-in images/elements
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        } else {
+          // remove to allow appear/disappear when scrolling back
+          entry.target.classList.remove('visible');
+        }
+      })
+    },{threshold:0.18});
+
+    document.querySelectorAll('[data-io]').forEach(el=>io.observe(el));
+
+    // Keyboard accessibility: allow navigation with number keys 1-6 to switch sections quickly
+    window.addEventListener('keydown', (e)=>{
+      if(document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+      const map = ['home','contrato','jornada','direitos','como','contato'];
+      if(e.key >= '1' && e.key <= '6'){
+        const id = map[Number(e.key)-1];
+        history.pushState(null,'','#'+id);
+        showRoute('#'+id);
+      }
+    });
+
+    // Simple form handler (demo only)
+    document.querySelector('form')?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('Obrigado! Sua mensagem foi recebida (exemplo).');
+      e.target.reset();
+    });
+
+  </script>
+</body>
+</html>
